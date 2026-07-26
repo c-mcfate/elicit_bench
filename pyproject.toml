@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elicitation"
+version = "0.1.0"
+description = "Multi-agent OR elicitation prototype with CP-SAT and DRIFT-style cooperative breakdowns"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "ortools>=9.10",
+  "pydantic>=2.0",
+  "openai>=1.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["elicitation*", "eliciting_agents*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

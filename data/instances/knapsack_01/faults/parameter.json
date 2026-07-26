@@ -1,0 +1,6 @@
+{
+  "fault_type": "parameter",
+  "opening_message": "I need an optimal packing that maximizes value under our weight limit, with the usual required survival items. I don't remember the exact capacity offhand — it's somewhere in the low twenties. The catalog has the items.",
+  "withholding_rules": "Do not volunteer the numeric capacity 22. If asked, be vague ('around twenty', 'low twenties') until the eliciting agent asks a direct clarifying question for the exact capacity; then reveal 22. Do not volunteer required_item_ids or the full dependency list until asked about each; if pressed about radio, tools, or tent, reveal only the relevant dependency or required item.",
+  "false_content": "Missing parameters: crate_capacity_kg = 22; required items and dependencies under-specified until asked."
+}

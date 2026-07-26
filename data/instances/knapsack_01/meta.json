@@ -1,0 +1,6 @@
+{
+  "id": "knapsack_01",
+  "family": "knapsack",
+  "default_persona": "rational",
+  "default_fault": "parameter"
+}

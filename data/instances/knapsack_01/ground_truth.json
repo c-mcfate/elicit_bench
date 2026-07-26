@@ -1,0 +1,159 @@
+{
+  "requirements_nl": "Select a subset of items to pack. Each item is either packed (1) or not (0). Total weight must not exceed crate capacity 22 kg. Maximize total value. Items may not be split. water_filter, medkit, and rations are required (must be packed). Dependencies: radio requires batteries; flashlight requires batteries; tool_set requires gloves; spare_bits requires tool_set; drill requires spare_bits; tent requires rope.",
+  "required_slots": [
+    "binary_selection",
+    "capacity_22",
+    "maximize_value",
+    "required_water_filter_medkit_rations",
+    "dependency_radio_batteries",
+    "dependency_flashlight_batteries",
+    "dependency_tool_chain",
+    "dependency_tent_rope"
+  ],
+  "expected_objective": 51,
+  "expected_assignment": {
+    "x_water_filter": 1,
+    "x_medkit": 1,
+    "x_rations": 1,
+    "x_radio": 1,
+    "x_batteries": 1,
+    "x_tool_set": 0,
+    "x_gloves": 0,
+    "x_drill": 0,
+    "x_spare_bits": 0,
+    "x_flashlight": 1,
+    "x_rope": 1,
+    "x_tent": 1,
+    "x_map": 1
+  },
+  "tolerance": 1e-6,
+  "model": {
+    "variables": [
+      {"name": "x_water_filter", "domain": [0, 1]},
+      {"name": "x_medkit", "domain": [0, 1]},
+      {"name": "x_rations", "domain": [0, 1]},
+      {"name": "x_radio", "domain": [0, 1]},
+      {"name": "x_batteries", "domain": [0, 1]},
+      {"name": "x_tool_set", "domain": [0, 1]},
+      {"name": "x_gloves", "domain": [0, 1]},
+      {"name": "x_drill", "domain": [0, 1]},
+      {"name": "x_spare_bits", "domain": [0, 1]},
+      {"name": "x_flashlight", "domain": [0, 1]},
+      {"name": "x_rope", "domain": [0, 1]},
+      {"name": "x_tent", "domain": [0, 1]},
+      {"name": "x_map", "domain": [0, 1]}
+    ],
+    "constraints": [
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_water_filter", "coeff": 4},
+          {"var": "x_medkit", "coeff": 3},
+          {"var": "x_rations", "coeff": 2},
+          {"var": "x_radio", "coeff": 3},
+          {"var": "x_batteries", "coeff": 1},
+          {"var": "x_tool_set", "coeff": 4},
+          {"var": "x_gloves", "coeff": 1},
+          {"var": "x_drill", "coeff": 3},
+          {"var": "x_spare_bits", "coeff": 1},
+          {"var": "x_flashlight", "coeff": 1},
+          {"var": "x_rope", "coeff": 2},
+          {"var": "x_tent", "coeff": 5},
+          {"var": "x_map", "coeff": 1}
+        ],
+        "op": "<=",
+        "rhs": 22
+      },
+      {
+        "type": "linear",
+        "terms": [{"var": "x_water_filter", "coeff": 1}],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [{"var": "x_medkit", "coeff": 1}],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [{"var": "x_rations", "coeff": 1}],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_radio", "coeff": 1},
+          {"var": "x_batteries", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": 0
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_flashlight", "coeff": 1},
+          {"var": "x_batteries", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": 0
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_tool_set", "coeff": 1},
+          {"var": "x_gloves", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": 0
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_spare_bits", "coeff": 1},
+          {"var": "x_tool_set", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": 0
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_drill", "coeff": 1},
+          {"var": "x_spare_bits", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": 0
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_tent", "coeff": 1},
+          {"var": "x_rope", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": 0
+      }
+    ],
+    "objective": {
+      "sense": "maximize",
+      "terms": [
+        {"var": "x_water_filter", "coeff": 8},
+        {"var": "x_medkit", "coeff": 7},
+        {"var": "x_rations", "coeff": 4},
+        {"var": "x_radio", "coeff": 9},
+        {"var": "x_batteries", "coeff": 3},
+        {"var": "x_tool_set", "coeff": 8},
+        {"var": "x_gloves", "coeff": 2},
+        {"var": "x_drill", "coeff": 7},
+        {"var": "x_spare_bits", "coeff": 2},
+        {"var": "x_flashlight", "coeff": 4},
+        {"var": "x_rope", "coeff": 3},
+        {"var": "x_tent", "coeff": 10},
+        {"var": "x_map", "coeff": 3}
+      ]
+    }
+  }
+}

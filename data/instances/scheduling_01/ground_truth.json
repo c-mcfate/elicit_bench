@@ -1,0 +1,116 @@
+{
+  "requirements_nl": "Schedule jobs J1,J2,J3 on one machine with no overlapping execution. Start times are non-negative integers. Minimize makespan (completion time of the last job). Horizon is 20.",
+  "required_slots": [
+    "non_overlap",
+    "nonnegative_starts",
+    "minimize_makespan",
+    "single_machine"
+  ],
+  "expected_objective": 9,
+  "expected_assignment": null,
+  "tolerance": 1e-6,
+  "model": {
+    "variables": [
+      {"name": "start_J1", "domain": [0, 20]},
+      {"name": "start_J2", "domain": [0, 20]},
+      {"name": "start_J3", "domain": [0, 20]},
+      {"name": "makespan", "domain": [0, 20]},
+      {"name": "before_12", "domain": [0, 1]},
+      {"name": "before_13", "domain": [0, 1]},
+      {"name": "before_23", "domain": [0, 1]}
+    ],
+    "constraints": [
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J1", "coeff": 1},
+          {"var": "makespan", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": -3
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J2", "coeff": 1},
+          {"var": "makespan", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": -2
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J3", "coeff": 1},
+          {"var": "makespan", "coeff": -1}
+        ],
+        "op": "<=",
+        "rhs": -4
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J1", "coeff": 1},
+          {"var": "start_J2", "coeff": -1},
+          {"var": "before_12", "coeff": 20}
+        ],
+        "op": "<=",
+        "rhs": 17
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J2", "coeff": 1},
+          {"var": "start_J1", "coeff": -1},
+          {"var": "before_12", "coeff": -20}
+        ],
+        "op": "<=",
+        "rhs": -2
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J1", "coeff": 1},
+          {"var": "start_J3", "coeff": -1},
+          {"var": "before_13", "coeff": 20}
+        ],
+        "op": "<=",
+        "rhs": 17
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J3", "coeff": 1},
+          {"var": "start_J1", "coeff": -1},
+          {"var": "before_13", "coeff": -20}
+        ],
+        "op": "<=",
+        "rhs": -4
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J2", "coeff": 1},
+          {"var": "start_J3", "coeff": -1},
+          {"var": "before_23", "coeff": 20}
+        ],
+        "op": "<=",
+        "rhs": 18
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "start_J3", "coeff": 1},
+          {"var": "start_J2", "coeff": -1},
+          {"var": "before_23", "coeff": -20}
+        ],
+        "op": "<=",
+        "rhs": -4
+      }
+    ],
+    "objective": {
+      "sense": "minimize",
+      "terms": [{"var": "makespan", "coeff": 1}]
+    }
+  }
+}

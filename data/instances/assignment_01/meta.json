@@ -1,0 +1,6 @@
+{
+  "id": "assignment_01",
+  "family": "assignment",
+  "default_persona": "rational",
+  "default_fault": "parameter"
+}

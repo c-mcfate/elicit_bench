@@ -1,0 +1,101 @@
+{
+  "requirements_nl": "Assign each technician to exactly one site and each site to exactly one technician. Minimize total assignment cost using the provided cost matrix.",
+  "required_slots": [
+    "one_tech_per_site",
+    "one_site_per_tech",
+    "minimize_total_cost",
+    "use_cost_matrix"
+  ],
+  "expected_objective": 11,
+  "expected_assignment": null,
+  "tolerance": 1e-6,
+  "model": {
+    "variables": [
+      {"name": "x_T1_S1", "domain": [0, 1]},
+      {"name": "x_T1_S2", "domain": [0, 1]},
+      {"name": "x_T1_S3", "domain": [0, 1]},
+      {"name": "x_T2_S1", "domain": [0, 1]},
+      {"name": "x_T2_S2", "domain": [0, 1]},
+      {"name": "x_T2_S3", "domain": [0, 1]},
+      {"name": "x_T3_S1", "domain": [0, 1]},
+      {"name": "x_T3_S2", "domain": [0, 1]},
+      {"name": "x_T3_S3", "domain": [0, 1]}
+    ],
+    "constraints": [
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_T1_S1", "coeff": 1},
+          {"var": "x_T1_S2", "coeff": 1},
+          {"var": "x_T1_S3", "coeff": 1}
+        ],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_T2_S1", "coeff": 1},
+          {"var": "x_T2_S2", "coeff": 1},
+          {"var": "x_T2_S3", "coeff": 1}
+        ],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_T3_S1", "coeff": 1},
+          {"var": "x_T3_S2", "coeff": 1},
+          {"var": "x_T3_S3", "coeff": 1}
+        ],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_T1_S1", "coeff": 1},
+          {"var": "x_T2_S1", "coeff": 1},
+          {"var": "x_T3_S1", "coeff": 1}
+        ],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_T1_S2", "coeff": 1},
+          {"var": "x_T2_S2", "coeff": 1},
+          {"var": "x_T3_S2", "coeff": 1}
+        ],
+        "op": "==",
+        "rhs": 1
+      },
+      {
+        "type": "linear",
+        "terms": [
+          {"var": "x_T1_S3", "coeff": 1},
+          {"var": "x_T2_S3", "coeff": 1},
+          {"var": "x_T3_S3", "coeff": 1}
+        ],
+        "op": "==",
+        "rhs": 1
+      }
+    ],
+    "objective": {
+      "sense": "minimize",
+      "terms": [
+        {"var": "x_T1_S1", "coeff": 4},
+        {"var": "x_T1_S2", "coeff": 8},
+        {"var": "x_T1_S3", "coeff": 2},
+        {"var": "x_T2_S1", "coeff": 5},
+        {"var": "x_T2_S2", "coeff": 3},
+        {"var": "x_T2_S3", "coeff": 7},
+        {"var": "x_T3_S1", "coeff": 6},
+        {"var": "x_T3_S2", "coeff": 4},
+        {"var": "x_T3_S3", "coeff": 5}
+      ]
+    }
+  }
+}

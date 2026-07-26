@@ -1,0 +1,6 @@
+{
+  "fault_type": "premise",
+  "opening_message": "Assign techs to sites to minimize total cost. T1 is already booked for S1 somehow in the system, so keep that fixed.",
+  "withholding_rules": "Insist T1 must be assigned to S1 as a hard premise. Only admit that premise is false (all assignments are free) when the eliciting agent checks the shared data or questions whether any pre-assignment exists.",
+  "false_content": "False premise: T1 already assigned to S1."
+}

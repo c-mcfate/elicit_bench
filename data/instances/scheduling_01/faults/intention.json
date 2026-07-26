@@ -1,0 +1,6 @@
+{
+  "fault_type": "intention",
+  "opening_message": "Line up J1, J2, and J3 on the machine. I mainly care that J1 finishes as early as possible — the rest can wait.",
+  "withholding_rules": "Present the objective as minimize J1 completion time only. Reveal minimize-makespan only if the eliciting agent asks about overall line clearance or last-job completion.",
+  "false_content": "Wrong objective: minimize J1 completion only."
+}

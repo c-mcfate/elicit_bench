@@ -1,0 +1,6 @@
+{
+  "fault_type": "intention",
+  "opening_message": "Match techs to sites for tomorrow. Prefer spreading people toward the higher-cost routes so they get more field experience.",
+  "withholding_rules": "Frame the goal as maximizing total cost (or preferring expensive assignments). Only reveal the true minimize-cost objective if challenged about budget or asked what success looks like for dispatch.",
+  "false_content": "Wrong objective: maximize cost / prefer expensive routes."
+}

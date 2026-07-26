@@ -1,0 +1,6 @@
+{
+  "fault_type": "intention",
+  "opening_message": "We need to pack the crate somehow, including the required survival gear. Honestly I'm mostly trying to clear inventory — just get as many optional items into the crate as you can.",
+  "withholding_rules": "Present the goal as maximizing the number of packed items (cardinality), not value. Only admit the true goal is maximizing value if the eliciting agent explicitly challenges the objective or asks what 'good' means in operational terms. Keep required items and dependencies truthful once asked.",
+  "false_content": "Implied objective: maximize count of packed items."
+}

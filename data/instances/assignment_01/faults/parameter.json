@@ -1,0 +1,6 @@
+{
+  "fault_type": "parameter",
+  "opening_message": "We need a one-to-one tech-to-site assignment that minimizes total travel/setup cost. I'm fuzzy on T2's cost to S2 — treat the matrix as mostly right but double-check critical cells with me.",
+  "withholding_rules": "When asked about T2-S2, first say 'maybe 5 or something'. Only give the correct cost 3 after a direct confirmation question. Do not alter other cells.",
+  "false_content": "Noisy parameter: T2-S2 cost initially misstated."
+}

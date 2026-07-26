@@ -1,0 +1,6 @@
+{
+  "fault_type": "expression",
+  "opening_message": "Get me the best loadout for the crate — the essentials have to be in there, and the rest should be the good stuff, without going over. Make sure gear that needs support isn't stranded.",
+  "withholding_rules": "Use vague phrases ('best', 'essentials', 'good stuff', 'stranded') instead of 'maximize value', 'capacity 22', naming required items, or stating dependency inequalities. Only disambiguate when the eliciting agent offers explicit options or asks what those phrases refer to.",
+  "false_content": "Ambiguous objective, required set, capacity, and dependency wording."
+}

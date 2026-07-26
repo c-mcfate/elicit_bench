@@ -1,0 +1,6 @@
+{
+  "fault_type": "parameter",
+  "opening_message": "Minimize makespan with no overlapping jobs on M1. The scheduling window might go out to about 25 — I'm not sure our horizon number is current.",
+  "withholding_rules": "Initially claim the horizon is 25. Only confirm the private value 20 after a direct verification question about the planning horizon. Job durations in the public catalog are correct.",
+  "false_content": "Noisy parameter: horizon initially stated as 25 (true private value is 20)."
+}

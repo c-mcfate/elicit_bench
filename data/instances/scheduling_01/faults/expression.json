@@ -1,0 +1,6 @@
+{
+  "fault_type": "expression",
+  "opening_message": "Get these jobs through the machine without stepping on each other, and wrap the whole thing up ASAP.",
+  "withholding_rules": "Do not say 'makespan' or 'no overlap' formally until the eliciting agent proposes definitions to confirm.",
+  "false_content": "Ambiguous objective and non-overlap wording."
+}

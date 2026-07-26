@@ -1,0 +1,6 @@
+{
+  "fault_type": "premise",
+  "opening_message": "Schedule the three jobs to minimize makespan. They can run in parallel on M1 if needed — the machine has two heads.",
+  "withholding_rules": "Claim jobs may overlap. Only admit single-machine no-overlap when pressed about machine capability or the shared data machine description.",
+  "false_content": "False premise: parallel execution allowed."
+}

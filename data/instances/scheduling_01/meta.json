@@ -1,0 +1,6 @@
+{
+  "id": "scheduling_01",
+  "family": "scheduling",
+  "default_persona": "avoidant",
+  "default_fault": "expression"
+}

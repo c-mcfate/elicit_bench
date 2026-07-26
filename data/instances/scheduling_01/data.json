@@ -1,0 +1,13 @@
+{
+  "public": {
+    "machine": "M1",
+    "jobs": [
+      {"id": "J1", "duration": 3},
+      {"id": "J2", "duration": 2},
+      {"id": "J3", "duration": 4}
+    ]
+  },
+  "private": {
+    "horizon": 20
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "public": {
+    "items": [
+      {"id": "water_filter", "name": "water_filter", "weight_kg": 4, "value": 8, "category": "survival"},
+      {"id": "medkit", "name": "medkit", "weight_kg": 3, "value": 7, "category": "survival"},
+      {"id": "rations", "name": "rations", "weight_kg": 2, "value": 4, "category": "survival"},
+      {"id": "radio", "name": "radio", "weight_kg": 3, "value": 9, "category": "comms"},
+      {"id": "batteries", "name": "batteries", "weight_kg": 1, "value": 3, "category": "power"},
+      {"id": "tool_set", "name": "tool_set", "weight_kg": 4, "value": 8, "category": "tools"},
+      {"id": "gloves", "name": "gloves", "weight_kg": 1, "value": 2, "category": "tools"},
+      {"id": "drill", "name": "drill", "weight_kg": 3, "value": 7, "category": "tools"},
+      {"id": "spare_bits", "name": "spare_bits", "weight_kg": 1, "value": 2, "category": "tools"},
+      {"id": "flashlight", "name": "flashlight", "weight_kg": 1, "value": 4, "category": "power"},
+      {"id": "rope", "name": "rope", "weight_kg": 2, "value": 3, "category": "shelter"},
+      {"id": "tent", "name": "tent", "weight_kg": 5, "value": 10, "category": "shelter"},
+      {"id": "map", "name": "map", "weight_kg": 1, "value": 3, "category": "navigation"}
+    ]
+  },
+  "private": {
+    "crate_capacity_kg": 22,
+    "required_item_ids": ["water_filter", "medkit", "rations"],
+    "dependencies": [
+      {"item": "radio", "requires": "batteries"},
+      {"item": "flashlight", "requires": "batteries"},
+      {"item": "drill", "requires": "spare_bits"},
+      {"item": "spare_bits", "requires": "tool_set"},
+      {"item": "tool_set", "requires": "gloves"},
+      {"item": "tent", "requires": "rope"}
+    ]
+  }
+}
