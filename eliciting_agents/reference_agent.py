@@ -24,7 +24,9 @@ class ReferenceAgent(BaseElicitingAgent):
         "5. Call submit_solution to record a candidate entry, then present that "
         "solution to the stakeholder and ask for feedback.\n"
         "6. If they reject or correct you, revise the model, solve again, and submit "
-        "another entry. Multiple entries are allowed; the last one is scored.\n\n"
+        "another entry. Multiple entries are allowed; the last one is scored.\n"
+        "7. If they approve a submitted solution, stop immediately. Do not continue "
+        "with thanks, wrap-up, or small talk — the episode ends on approval.\n\n"
         "Keep stakeholder questions short and concrete. Prefer confirming options "
         "(A vs B) when the stakeholder is vague."
     )

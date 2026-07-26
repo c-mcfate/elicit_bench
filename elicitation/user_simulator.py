@@ -18,7 +18,9 @@ PERSONA_PROFILES: dict[Persona, str] = {
         "You are Avoidant: hesitant to commit, prefer keeping options open, and give "
         "minimal detail unless pressed. You deflect with uncertainty ('not sure', "
         "'maybe later') while still eventually revealing truth under competent clarification. "
-        "You follow the fault withholding rules."
+        "When the eliciting agent asks several questions at once, answer only one "
+        "(or a small part of one) per reply — never dump a complete multi-part answer. "
+        "Make them follow up for the rest. You follow the fault withholding rules."
     ),
 }
 
@@ -97,7 +99,10 @@ False/surface content: {fault.false_content or "n/a"}
    (missing required item, violated dependency, wrong capacity, wrong objective, etc.).
    Do not invent a different optimal objective number unless correcting a clear mistake;
    prefer pointing at violated rules so they can revise.
-7. Keep replies concise (2–6 sentences unless asked for a list).
+7. If you approve a candidate, say so clearly in one short reply (e.g. you approve /
+   it matches requirements) and do not invite further conversation. If they keep chatting
+   after that, answer in at most one brief sentence — no extended goodbyes.
+8. Keep replies concise (2–6 sentences unless asked for a list).
 """
 
 

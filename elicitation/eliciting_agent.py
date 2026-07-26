@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
@@ -17,6 +18,48 @@ from elicitation.schema import EpisodeTrace, Submission, ToolCallEvent
 
 SUBMIT_SOLUTION_TOOL_NAME = "submit_solution"
 
+_APPROVAL_RE = re.compile(
+    r"\b("
+    r"approve(?:d|s)?|approval|"
+    r"looks?\s+good|looks?\s+(?:correct|right|perfect)|"
+    r"accept(?:ed|able)?|"
+    r"finaliz(?:e|ed)|ready\s+to\s+approve|"
+    r"matches?\s+(?:our|the|your)\s+requirements|"
+    r"that'?s\s+(?:correct|right|perfect)|"
+    r"sounds?\s+good|we'?re\s+good|good\s+to\s+go|all\s+set|"
+    r"confirmed|consider\s+this\s+(?:done|finalized)"
+    r")\b",
+    re.IGNORECASE,
+)
+_REJECTION_RE = re.compile(
+    r"\b("
+    r"incorrect|wrong|missing|should\s+(?:not|n'?t)|"
+    r"don'?t\s+(?:think|accept)|reject(?:ed)?|revise|fix|change|"
+    r"problem|issue|too\s+(?:high|low)|violat\w*|"
+    r"cannot|can'?t\s+accept|not\s+(?:right|correct|good|acceptable)"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def stakeholder_approved(reply: str) -> bool:
+    """Heuristic: stakeholder accepted a presented candidate (vs asked for changes)."""
+    text = (reply or "").strip()
+    if not text:
+        return False
+    has_approval = bool(_APPROVAL_RE.search(text))
+    if not has_approval:
+        return False
+    # Clear correction language wins over polite approval phrasing.
+    if _REJECTION_RE.search(text) and re.search(
+        r"\b(wrong|missing|revise|incorrect|violat\w*|fix|reject)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        return False
+    return True
+
+
 SUBMIT_SOLUTION_TOOL_SCHEMA: dict[str, Any] = {
     "type": "function",
     "function": {
@@ -25,7 +68,8 @@ SUBMIT_SOLUTION_TOOL_SCHEMA: dict[str, Any] = {
             "Record a candidate solution entry for this episode (you may submit "
             "multiple times). After calling this, present the solution to the "
             "stakeholder in chat and incorporate their feedback. The last entry "
-            "before the turn limit is scored."
+            "is scored. Once the stakeholder approves a submitted solution, the "
+            "episode ends — do not keep chatting."
         ),
         "parameters": {
             "type": "object",
@@ -92,6 +136,8 @@ class BaseElicitingAgent:
         "(3) Call submit_solution to record a candidate entry.\n"
         "(4) Present that solution clearly to the stakeholder and ask for feedback.\n"
         "(5) If they reject or correct you, revise, solve again, and submit another entry.\n"
+        "(6) If they approve a submitted solution, stop immediately — no wrap-up, "
+        "thanks, or small talk.\n"
         "You may submit multiple entries; the last one is scored. "
         "Do not invent constraints; if a rule is missing from the catalog, ask."
     )
@@ -317,7 +363,7 @@ class BaseElicitingAgent:
         self.messages.append({"role": "user", "content": f"Stakeholder: {reply}"})
 
     def run_episode(self, env: EpisodeEnv) -> list[Submission]:
-        """Run up to max_turns; allow multiple submit_solution entries with user feedback."""
+        """Run up to max_turns; stop early once a submitted solution is approved."""
         self.begin(env)
         self.submissions = []
         for _ in range(env.max_turns):
@@ -332,4 +378,7 @@ class BaseElicitingAgent:
                 )
             stakeholder_reply = env.send_to_user_simulator(text)
             self.observe_stakeholder(stakeholder_reply)
+            # End after approval so the turn budget is not spent on goodbyes.
+            if self.submissions and stakeholder_approved(stakeholder_reply):
+                break
         return list(self.submissions)

@@ -39,7 +39,7 @@ python scripts/run_prototype.py \
   --eliciting-agent eliciting_agents.reference_agent:ReferenceAgent
 ```
 
-Prints a JSON `EpisodeResult` with `score.success`, `score.turns`, the chat transcript, and a `trace` block:
+Prints a JSON `EpisodeResult` with `score.success`, `score.turns`, the chat transcript, and a `trace` block. Also writes the same JSON under `data/transcripts/` (override with `--transcript-dir`, skip with `--no-transcript`):
 
 - `trace.llm_model` — model id used for the episode
 - `trace.llm_calls` — each provider chat call (`agent`: `user_simulator` | `eliciting_agent`, finish reason, tool names)

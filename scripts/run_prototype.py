@@ -12,7 +12,13 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from elicitation.harness import result_to_json, run_episode, verify_ground_truth
+from elicitation.harness import (
+    DEFAULT_TRANSCRIPT_DIR,
+    result_to_json,
+    run_episode,
+    verify_ground_truth,
+    write_episode_transcript,
+)
 from elicitation.instance_loader import DEFAULT_DATA_ROOT, list_instances, load_instance
 from elicitation.schema import FaultType, Persona
 
@@ -60,6 +66,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="List available instance ids and exit",
     )
+    parser.add_argument(
+        "--transcript-dir",
+        type=Path,
+        default=DEFAULT_TRANSCRIPT_DIR,
+        help="Directory for episode transcript JSON (default: data/transcripts)",
+    )
+    parser.add_argument(
+        "--no-transcript",
+        action="store_true",
+        help="Do not write episode transcript JSON to disk",
+    )
     return parser
 
 
@@ -91,6 +108,9 @@ def main(argv: list[str] | None = None) -> int:
         max_turns=args.max_turns,
         data_root=args.data_root,
     )
+    if not args.no_transcript:
+        path = write_episode_transcript(result, args.transcript_dir)
+        print(f"Wrote transcript: {path}", file=sys.stderr)
     print(result_to_json(result))
     return 0 if result.score.success else 1
 

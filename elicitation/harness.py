@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -198,3 +199,23 @@ def run_episode(
 
 def result_to_json(result: EpisodeResult) -> str:
     return json.dumps(result.model_dump(mode="json"), indent=2)
+
+
+DEFAULT_TRANSCRIPT_DIR = Path(__file__).resolve().parent.parent / "data" / "transcripts"
+
+
+def write_episode_transcript(
+    result: EpisodeResult,
+    transcript_dir: Path | None = None,
+) -> Path:
+    """Write full EpisodeResult JSON (includes transcript) under transcript_dir."""
+    out_dir = transcript_dir or DEFAULT_TRANSCRIPT_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    fault = result.fault.value if hasattr(result.fault, "value") else str(result.fault)
+    persona = (
+        result.persona.value if hasattr(result.persona, "value") else str(result.persona)
+    )
+    path = out_dir / f"{result.instance_id}_{fault}_{persona}_{stamp}.json"
+    path.write_text(result_to_json(result) + "\n", encoding="utf-8")
+    return path
